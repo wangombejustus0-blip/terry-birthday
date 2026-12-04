@@ -1,0 +1,191 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Samsung Sharp Sans", "Trebuchet MS", sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(50, 0, 20, 0.65),
+            rgba(80, 0, 35, 0.75)
+        ),
+        url("images/toxictee.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/* Floating decorations */
+
+.floating-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating {
+    position: absolute;
+    top: -60px;
+    animation: falling linear infinite;
+    opacity: 0.85;
+}
+
+@keyframes falling {
+    0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Login section */
+
+.login-container {
+    width: 90%;
+    max-width: 430px;
+    position: relative;
+    z-index: 2;
+}
+
+.login-box {
+    background: rgba(255, 235, 242, 0.94);
+    backdrop-filter: blur(12px);
+
+    padding: 35px 25px;
+    border-radius: 25px;
+
+    text-align: center;
+
+    border: 2px solid rgba(255, 255, 255, 0.7);
+
+    box-shadow: 0 15px 50px rgba(30, 0, 15, 0.5);
+}
+
+/* Heading */
+
+h1 {
+    color: #800020;
+    font-size: 34px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #7b304a;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Checkbox */
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-align: left;
+    color: #650025;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.check-label input {
+    width: 19px;
+    height: 19px;
+    accent-color: #800020;
+    flex-shrink: 0;
+}
+
+/* Password */
+
+.password-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.password-section label {
+    color: #800020;
+    font-weight: bold;
+}
+
+.password-section input {
+    padding: 13px;
+    border: 1px solid #b45b79;
+    border-radius: 12px;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+    background: white;
+}
+
+.password-section input:focus {
+    border: 2px solid #800020;
+}
+
+/* Login button */
+
+button {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #800020;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a00040;
+    transform: scale(1.04);
+}
+
+/* Feedback */
+
+#message {
+    margin-top: 17px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 20px;
+    color: #800020;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #9a4561;
+}
+
+

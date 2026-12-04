@@ -1,0 +1,190 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #4b001e,
+        #a83262,
+        #f8dce8
+    );
+
+    font-family: Georgia, serif;
+    padding: 30px 12px;
+    overflow-x: hidden;
+}
+
+/* Floating emojis */
+
+#floating {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating {
+    position: absolute;
+    top: -50px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main letter */
+
+.letter-container {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    margin: auto;
+}
+
+.letter-card {
+    background: rgba(255, 245, 249, 0.96);
+    padding: 28px 22px;
+    border-radius: 22px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+
+    border: 2px solid white;
+}
+
+.top-decoration {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #800020;
+    font-style: italic;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    color: #a83262;
+    font-size: 14px;
+}
+
+.divider {
+    width: 70%;
+    height: 2px;
+    background: #c77a98;
+    margin: 22px auto;
+}
+
+/* Typed message */
+
+#birthdayMessage {
+    color: #55142d;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.cursor {
+    display: inline-block;
+    color: #800020;
+    font-size: 20px;
+    font-weight: bold;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Proceed button */
+
+#proceedBtn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 28px;
+
+    background: #800020;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#proceedBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#proceedBtn:not(:disabled):hover {
+    background: #a83262;
+    transform: scale(1.03);
+}
+
+.signature {
+    text-align: center;
+    margin-top: 25px;
+    color: #800020;
+    font-style: italic;
+}
+
+/* Music fallback */
+
+#musicNotice {
+    position: fixed;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+}
+
+#startMusic {
+    background: #800020;
+    color: white;
+    padding: 12px 20px;
+    border: 1px solid white;
+    border-radius: 30px;
+}
+
+@media (min-width: 600px) {
+    .letter-card {
+        padding: 40px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+}
+
